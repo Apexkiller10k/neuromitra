@@ -355,34 +355,34 @@ export default function Dashboard() {
   );
 }
 
+// Breathing constants moved outside component to avoid dependency warnings
+const breathingPattern = {
+  inhale: 4,
+  hold: 2,
+  exhale: 6,
+  rest: 1
+};
+
+const phaseTexts = {
+  inhale: 'Breathe In',
+  hold: 'Hold',
+  exhale: 'Breathe Out',
+  rest: 'Rest'
+};
+
+const phaseColors = {
+  inhale: 'from-blue-400 to-cyan-400',
+  hold: 'from-purple-400 to-indigo-400',
+  exhale: 'from-green-400 to-emerald-400',
+  rest: 'from-gray-400 to-slate-400'
+};
+
 // Integrated Breathing App Component
 function BreathingModal({ onClose }) {
   const [isActive, setIsActive] = useState(false);
   const [phase, setPhase] = useState('inhale');
   const [count, setCount] = useState(4);
   const [cycle, setCycle] = useState(0);
-
-  // Breathing pattern timings (in seconds)
-  const breathingPattern = {
-    inhale: 4,
-    hold: 2,
-    exhale: 6,
-    rest: 1
-  };
-
-  const phaseTexts = {
-    inhale: 'Breathe In',
-    hold: 'Hold',
-    exhale: 'Breathe Out',
-    rest: 'Rest'
-  };
-
-  const phaseColors = {
-    inhale: 'from-blue-400 to-cyan-400',
-    hold: 'from-purple-400 to-indigo-400',
-    exhale: 'from-green-400 to-emerald-400',
-    rest: 'from-gray-400 to-slate-400'
-  };
 
   useEffect(() => {
     let interval = null;

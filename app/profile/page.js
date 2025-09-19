@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import Navbar from "../../components/Navbar";
 import { FiUser } from 'react-icons/fi';
 // Temporary in-memory user data
@@ -23,7 +24,13 @@ export default function ProfilePage() {
           <div className="flex flex-col gap-4 items-center">
             <div className="w-24 h-24 rounded-full bg-emerald-700 flex items-center justify-center mb-4 overflow-hidden">
               {user && user.photoURL ? (
-                <img src={user.photoURL} alt="Profile" className="w-24 h-24 object-cover" />
+                <Image 
+                  src={user.photoURL} 
+                  alt="Profile" 
+                  width={96} 
+                  height={96} 
+                  className="object-cover" 
+                />
               ) : (
                 <FiUser className="w-12 h-12 text-white" />
               )}
