@@ -25,7 +25,10 @@ export default function SignupPage() {
     router.push('/profile');
   };
 
-  // Google signup removed for temporary storage
+  const handleGoogleSignup = () => {
+    // Google signup functionality would go here
+    alert('Google signup functionality not yet implemented');
+  };
 
   return (
     <>
